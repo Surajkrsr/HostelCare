@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HostelCare: Smart Hostel Maintenance Complaint Tracking &amp; Resolution System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Skip link for accessibility -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Global Header & Navigation -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-nav="home" aria-label="HostelCare Home">
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 3L6 8.5V19.5C6 28.4 12 35.8 20 38C28 35.8 34 28.4 34 19.5V8.5L20 3Z" fill="url(#hc-shield-grad)" stroke="#93C5FD" stroke-width="1.5"/>
+            <rect x="13" y="13" width="14" height="14" rx="2" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="1.3"/>
+            <path d="M16 17H18V19H16V17ZM22 17H24V19H22V17ZM16 21H18V23H16V21ZM22 21H24V23H22V21Z" fill="#FDE047"/>
+            <path d="M26.8 11.2L24.5 13.5C23.8 13.2 23 13.4 22.4 14C21.8 14.6 21.6 15.4 21.9 16.1L14.2 23.8C13.5 23.5 12.7 23.7 12.1 24.3C11.5 24.9 11.3 25.8 11.7 26.5L13.3 24.9L14.9 26.5L13.3 28.1C14 28.5 14.9 28.3 15.5 27.7C16.1 27.1 16.3 26.3 16 25.6L23.7 17.9C24.4 18.2 25.2 18 25.8 17.4C26.4 16.8 26.6 15.9 26.2 15.2L24.6 16.8L23 15.2L24.6 13.6L26.8 11.2Z" fill="#FFFFFF"/>
+            <defs>
+              <linearGradient id="hc-shield-grad" x1="6" y1="3" x2="34" y2="38" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#2563EB"/>
+                <stop offset="1" stop-color="#163A5F"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">HostelCare</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-nav="home">Home</a>
+        <a href="#student" class="nav-link" data-nav="student">Student Portal</a>
+        <a href="#warden" class="nav-link" data-nav="warden">Warden Portal</a>
+        <a href="#technician" class="nav-link" data-nav="technician">Technician Portal</a>
+        <a href="#analytics" class="nav-link" data-nav="analytics">Analytics Insights</a>
+        <a href="#team" class="nav-link" data-nav="team">Our Team</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline-pill" id="btn-live-showcase">
+          View Full Live Showcase
+        </button>
+        <button type="button" class="btn btn-navy-pill" id="btn-interactive-map">
+          Interactive Map
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="#home" class="mobile-nav-link active" data-nav="home">Home</a>
+      <a href="#student" class="mobile-nav-link" data-nav="student">Student Portal</a>
+      <a href="#warden" class="mobile-nav-link" data-nav="warden">Warden Portal</a>
+      <a href="#technician" class="mobile-nav-link" data-nav="technician">Technician Portal</a>
+      <a href="#analytics" class="mobile-nav-link" data-nav="analytics">Analytics Insights</a>
+      <a href="#team" class="mobile-nav-link" data-nav="team">Our Team</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================== VIEW 1: HOME SHOWCASE ==================== -->
+    <section id="view-home" class="view-section active" aria-label="HostelCare Showcase Home">
+      <!-- Hero Banner -->
+      <div class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title">
+              Smart Hostel Maintenance Complaint Tracking &amp; Resolution System
+            </h1>
+            <p class="hero-caption">
+              Empowering Students, Wardens, and Technicians through a seamless digital workflow.
+            </p>
+            <div class="hero-ctas">
+              <button type="button" class="btn btn-navy btn-lg" id="hero-btn-prototype-map">
+                Interactive Prototype map
+              </button>
+              <button type="button" class="btn btn-ghost btn-lg" id="hero-btn-demo-video">
+                <span class="play-icon-circle" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.5v9l7-4.5-7-4.5z"/></svg>
+                </span>
+                Watch Demo video
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Side Visual Display Accent: Tablet + Smartphone Mockup -->
+          <div class="hero-visual" aria-label="Interactive Student Dashboard Preview">
+            <div class="tablet-frame">
+              <div class="tablet-bezel">
+                <div class="tablet-camera" aria-hidden="true"></div>
+                <div class="tablet-screen">
+                  <!-- Mini App Sidebar -->
+                  <aside class="tablet-sidebar" aria-hidden="true">
+                    <div class="ts-logo">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 5.5V12c0 5 3.5 9.2 8 10.5 4.5-1.3 8-5.5 8-10.5V5.5L12 2z"/></svg>
+                    </div>
+                    <button type="button" class="ts-icon active" title="Dashboard" data-tablet-tab="dashboard">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+                    </button>
+                    <button type="button" class="ts-icon" title="Complaints" data-tablet-tab="complaints">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h6M8 17h4"/></svg>
+                    </button>
+                    <button type="button" class="ts-icon" title="Analytics" data-nav="analytics">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M9 19v-7M14 19V9M19 19v-4"/></svg>
+                    </button>
+                  </aside>
+
+                  <!-- Tablet Main Content -->
+                  <div class="tablet-main">
+                    <div class="tablet-topbar">
+                      <div class="tablet-search">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17"/></svg>
+                        <span>Search Dashboard...</span>
+                      </div>
+                      <div class="tablet-user">
+                        <span class="notif-dot" aria-hidden="true"></span>
+                        <span class="avatar-sm">S</span>
+                        <span class="greeting-text">Welcome back, <strong>Suraj!</strong></span>
+                      </div>
+                    </div>
+
+                    <div class="tablet-body-grid">
+                      <div class="tablet-left-col">
+                        <div class="tablet-heading-row">
+                          <h3>Student Dashboard</h3>
+                          <span class="live-pill">Live Sync</span>
+                        </div>
+
+                        <div class="tablet-kpi-row">
+                          <div class="tkpi-card">
+                            <span class="tkpi-icon tkpi-pending">!</span>
+                            <div>
+                              <span class="tkpi-label">Pending</span>
+                              <strong class="tkpi-val" id="hero-tablet-pending">2</strong>
+                            </div>
+                          </div>
+                          <div class="tkpi-card">
+                            <span class="tkpi-icon tkpi-resolved">✓</span>
+                            <div>
+                              <span class="tkpi-label">Resolved</span>
+                              <strong class="tkpi-val" id="hero-tablet-resolved">12</strong>
+                            </div>
+                          </div>
+                        </div>
+
+                        <button type="button" class="tablet-submit-btn" id="hero-tablet-submit-btn">
+                          + Submit New Complaint
+                        </button>
+
+                        <div class="tablet-recent-box">
+                          <div class="trb-title">Recent Complaints</div>
+                          <ul class="trb-list" id="hero-tablet-recent-list">
+                            <!-- Populated dynamically -->
+                          </ul>
+                        </div>
+                      </div>
+
+                      <!-- Right Detail Drawer inside Tablet -->
+                      <div class="tablet-right-drawer" id="hero-tablet-drawer">
+                        <div class="trd-label">Active Tracker</div>
+                        <div class="trd-title" id="hero-drawer-room">Hostel Block D, Room 204</div>
+                        <div class="trd-sub" id="hero-drawer-issue">Leaking Washbasin Pipe</div>
+                        <div class="trd-status-box">
+                          <span class="trd-status-label">Status</span>
+                          <span class="badge badge-pending" id="hero-drawer-status">Work In Progress</span>
+                          <span class="trd-meta" id="hero-drawer-eta">Expected resolution: 12:30 PM</span>
+                        </div>
+                        <div class="trd-mini-timeline">
+                          <div class="tmt-step done"><span>✓</span> Logged by Suraj</div>
+                          <div class="tmt-step done"><span>✓</span> Warden Approved</div>
+                          <div class="tmt-step active"><span>●</span> Tech Assigned</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Connector arrow to Smartphone -->
+            <svg class="hero-connector" viewBox="0 0 80 120" fill="none" aria-hidden="true">
+              <path d="M5 10 H55 Q65 10 65 20 V105" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <path d="M60 100 L65 107 L70 100" stroke="#94A3B8" stroke-width="1.5"/>
+            </svg>
+
+            <!-- Floating Smartphone Status Timeline Mockup -->
+            <div class="hero-phone-float" aria-label="Mobile Status Timeline Reference">
+              <div class="mini-phone-notch"></div>
+              <div class="mini-phone-screen">
+                <div class="mps-header">
+                  <span class="mps-badge">Live</span>
+                  <strong>Status Timeline</strong>
+                </div>
+                <p class="mps-sub">Real-time complaint updates across campus.</p>
+                <div class="mps-timeline">
+                  <div class="mps-item">
+                    <span class="mps-dot dot-orange"></span>
+                    <div>
+                      <strong>Pending</strong>
+                      <small>Logged 09:15 AM</small>
+                    </div>
+                  </div>
+                  <div class="mps-item">
+                    <span class="mps-dot dot-blue"></span>
+                    <div>
+                      <strong>Work In Progress</strong>
+                      <small>Tech: Suraj K.</small>
+                    </div>
+                  </div>
+                  <div class="mps-item">
+                    <span class="mps-dot dot-green"></span>
+                    <div>
+                      <strong>Resolved</strong>
+                      <small>Verified &amp; Rated</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Real-time Impact Metrics Strip -->
+      <section class="metrics-strip-wrap" aria-label="Real-time Impact Metrics">
+        <div class="container">
+          <div class="metrics-ribbon">
+            <div class="metric-item">
+              <span class="metric-label">Complaints Addressed:</span>
+              <span class="metric-value" id="metric-addressed">450+</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span class="metric-label">Active Users:</span>
+              <span class="metric-value">1,200+</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span class="metric-label">Avg. Resolution Time:</span>
+              <span class="metric-value">4.5 Hours</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span class="metric-label">Student Satisfaction:</span>
+              <span class="metric-value" id="metric-satisfaction">94%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Functional Workflows Showcase -->
+      <section class="workflows-section" aria-labelledby="workflows-heading">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <h2 id="workflows-heading" class="section-title-upper">
+                COMPLETE COMPLAINT LIFECYCLE <span class="muted-paren">(Interactive Showcase)</span>
+              </h2>
+              <p class="section-subtitle">Click any workflow step to preview or jump directly into the live portal state.</p>
+            </div>
+            <button type="button" class="btn btn-outline-blue btn-sm" id="btn-simulate-lifecycle">
+              ▶ Play Lifecycle Walkthrough
+            </button>
+          </div>
+
+          <div class="workflow-rows">
+            <!-- Row 1: Student Workflow -->
+            <div class="workflow-row" data-role="student">
+              <div class="wf-role-pill wf-pill-blue">Student Workflow</div>
+              <div class="wf-steps-track">
+                <button type="button" class="wf-step-card wf-card-blue" data-wf-step="s1">
+                  <strong>1. Log Complaint</strong>
+                  <span>(Submit Category &amp; Location)</span>
+                </button>
+                <span class="wf-arrow" aria-hidden="true">→</span>
+                <button type="button" class="wf-step-card wf-card-blue" data-wf-step="s2">
+                  <strong>2. Real-Time Status Tracking</strong>
+                  <span>(Timeline)</span>
+                </button>
+                <span class="wf-arrow" aria-hidden="true">→</span>
+                <button type="button" class="wf-step-card wf-card-blue" data-wf-step="s3">
+                  <strong>3. Completion &amp; Star Feedback</strong>
+                  <span>(Rate Resolution)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Row 2: Warden Workflow -->
+            <div class="workflow-row" data-role="warden">
+              <div class="wf-role-pill wf-pill-purple">Warden Workflow</div>
+              <div class="wf-steps-track">
+                <button type="button" class="wf-step-card wf-card-purple" data-wf-step="w1">
+                  <strong>1. View Inbox</strong>
+                  <span>(Pending Issues)</span>
+                </button>
+                <span class="wf-arrow" aria-hidden="true">→</span>
+                <button type="button" class="wf-step-card wf-card-purple" data-wf-step="w2">
+                  <strong>2. Review Photo &amp; Priority</strong>
+                  <span>(High, Medium)</span>
+                </button>
+                <span class="wf-arrow" aria-hidden="true">→</span>
+                <button type="button" class="wf-step-card wf-card-purple" data-wf-step="w3">
+                  <strong>3. Assign Technician</strong>
+                  <span>(Select Staff)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Row 3: Technician Workflow -->
+            <div class="workflow-row" data-role="technician">
+              <div class="wf-role-pill wf-pill-green">Technician Workflow</div>
+              <div class="wf-steps-track">
+                <button type="button" class="wf-step-card wf-card-green" data-wf-step="t1">
+                  <strong>1. Claim Task</strong>
+                  <span>(Room Details &amp; Photo)</span>
+                </button>
+                <span class="wf-arrow" aria-hidden="true">→</span>
+                <button type="button" class="wf-step-card wf-card-green" data-wf-step="t2">
+                  <strong>2. Set In-Progress / Work Completed</strong>
+                  <span>(Live Status Update)</span>
+                </button>
+                <span class="wf-arrow" aria-hidden="true">→</span>
+                <button type="button" class="wf-step-card wf-card-green" data-wf-step="t3">
+                  <strong>3. Upload Completion Photo &amp; Sign-off</strong>
+                  <span>(Close Ticket)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Workflow Spotlight Bar -->
+          <div class="wf-spotlight" id="wf-spotlight" aria-live="polite">
+            <div class="wf-spot-badge" id="wf-spot-badge">Student Workflow • Step 1</div>
+            <div class="wf-spot-text" id="wf-spot-text">
+              Students select a maintenance category (Plumbing, Electrical, Carpentry, Wi-Fi), enter Hostel Block &amp; Room, attach a photo, and submit in under 20 seconds.
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="wf-spot-action">Open Student Portal →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Visual Grid Component (The Interface Map - Mobile Mockups) -->
+      <section id="interface-map-section" class="interface-map-section" aria-labelledby="imap-heading">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <h2 id="imap-heading" class="section-title-upper">
+                THE INTERFACE MAP <span class="muted-paren">(Interactive Mobile Prototype Grid)</span>
+              </h2>
+              <p class="section-subtitle">
+                Interact directly inside each mobile screen below or click <strong>Click to View Screen</strong> to expand into full-screen prototype mode.
+              </p>
+            </div>
+            <div class="imap-mode-toggle" role="tablist" aria-label="Map View Mode">
+              <button type="button" class="mode-tab active" data-map-mode="screens" role="tab" aria-selected="true">Mobile Prototype Screens</button>
+              <button type="button" class="mode-tab" data-map-mode="campus" role="tab" aria-selected="false">Hostel Campus Map</button>
+            </div>
+          </div>
+
+          <!-- Mode A: 4-Column Mobile Mockup Grid -->
+          <div id="imap-screens-view" class="mobile-grid-4">
+            <!-- Column 1: Student Dashboard & Submission form -->
+            <article class="phone-col">
+              <div class="phone-top-trigger">
+                <button type="button" class="click-view-btn" data-inspect-screen="student">
+                  Click to View Screen
+                </button>
+                <span class="down-arrow" aria-hidden="true">↓</span>
+              </div>
+              <div class="phone-frame">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                  <div class="ps-navbar">
+                    <span class="ps-logo-dot">HC</span>
+                    <strong>Student Dashboard</strong>
+                    <span class="ps-avatar">S</span>
+                  </div>
+                  <div class="ps-stat-pair">
+                    <div class="ps-stat pending"><span>Pending</span><strong id="m1-pending">2</strong></div>
+                    <div class="ps-stat resolved"><span>Resolved</span><strong id="m1-resolved">12</strong></div>
+                  </div>
+                  <form class="ps-mini-form" id="mobile-quick-form">
+                    <div class="ps-form-title">Submit New Complaint</div>
+                    <label class="sr-only" for="m1-category">Category</label>
+                    <select id="m1-category" required>
+                      <option value="Plumbing">Plumbing</option>
+                      <option value="Electrical">Electrical</option>
+                      <option value="Carpentry">Carpentry</option>
+                      <option value="Wi-Fi / Network">Wi-Fi / Network</option>
+                    </select>
+                    <label class="sr-only" for="m1-location">Block &amp; Room</label>
+                    <input id="m1-location" type="text" placeholder="Block D, Room 204" value="Block D, Room 204" required />
+                    <label class="sr-only" for="m1-desc">Issue description</label>
+                    <input id="m1-desc" type="text" placeholder="Describe issue..." value="Tap leaking in washroom" required />
+                    <button type="submit" class="ps-btn-primary">Submit New Complaint</button>
+                  </form>
+                </div>
+              </div>
+              <h3 class="phone-col-caption">Student Dashboard &amp; Submission form</h3>
+            </article>
+
+            <div class="grid-flow-arrow" aria-hidden="true">→</div>
+
+            <!-- Column 2: Warden Desk UI and reviewer task cards -->
+            <article class="phone-col">
+              <div class="phone-top-trigger">
+                <button type="button" class="click-view-btn" data-inspect-screen="warden">
+                  Click to View Screen
+                </button>
+                <span class="down-arrow" aria-hidden="true">↓</span>
+              </div>
+              <div class="phone-frame">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                  <div class="ps-navbar ps-navbar-purple">
+                    <span class="ps-logo-dot">WD</span>
+                    <strong>Warden Desk</strong>
+                    <span class="ps-count-pill" id="m2-inbox-count">2</span>
+                  </div>
+                  <div class="ps-warden-cards" id="m2-warden-cards">
+                    <!-- Rendered dynamically -->
+                  </div>
+                </div>
+              </div>
+              <h3 class="phone-col-caption">Warden Desk UI and reviewer task cards</h3>
+            </article>
+
+            <div class="grid-flow-arrow" aria-hidden="true">→</div>
+
+            <!-- Column 3: Mobile Timeline Tracking / Real-time features -->
+            <article class="phone-col">
+              <div class="phone-top-trigger">
+                <span class="col-kicker">Mobile Timeline Tracking</span>
+                <button type="button" class="click-view-btn click-view-outline" data-inspect-screen="timeline">
+                  Click to View Screen
+                </button>
+              </div>
+              <div class="phone-frame">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                  <div class="ps-navbar">
+                    <span class="ps-logo-dot">RT</span>
+                    <strong>Real-Time Tracker</strong>
+                    <span class="live-dot-sm"></span>
+                  </div>
+                  <div class="ps-status-banner">
+                    <span class="ps-sb-badge">Work In Progress</span>
+                    <div class="ps-sb-title">Status: Work In Progress</div>
+                    <div class="ps-sb-eta">(expected resolution: 12:30 PM)</div>
+                  </div>
+                  <div class="ps-timeline-list" id="m3-timeline-list">
+                    <div class="pst-node done">
+                      <span class="pst-circle">✓</span>
+                      <div><strong>Complaint Logged</strong><small>Block D, Room 204 • 09:15 AM</small></div>
+                    </div>
+                    <div class="pst-node done">
+                      <span class="pst-circle">✓</span>
+                      <div><strong>Warden Approved (High)</strong><small>Assigned to Tech Suraj • 09:30 AM</small></div>
+                    </div>
+                    <div class="pst-node active">
+                      <span class="pst-circle">●</span>
+                      <div><strong>Work In Progress</strong><small>Expected resolution: 12:30 PM</small></div>
+                    </div>
+                    <div class="pst-node">
+                      <span class="pst-circle">4</span>
+                      <div><strong>Completion &amp; Feedback</strong><small>Pending photo sign-off</small></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <h3 class="phone-col-caption">Visual Grid highlight HostelCare's real-time features</h3>
+            </article>
+
+            <div class="grid-flow-arrow" aria-hidden="true">→</div>
+
+            <!-- Column 4: Technician view & Feedback star rating panel -->
+            <article class="phone-col">
+              <div class="phone-top-trigger">
+                <span class="col-kicker">Scrolling Feature Highlights</span>
+                <button type="button" class="click-view-btn click-view-outline" data-inspect-screen="technician">
+                  Click to View Screen
+                </button>
+              </div>
+              <div class="phone-frame">
+                <div class="phone-notch"></div>
+                <div class="phone-screen ps-dark-screen">
+                  <div class="ps-navbar ps-navbar-dark">
+                    <span class="ps-logo-dot green">TC</span>
+                    <strong>Technician</strong>
+                    <span class="badge-green-xs">Completed</span>
+                  </div>
+                  <div class="ps-tech-summary">
+                    <div class="pts-row">
+                      <span>Ticket #HC-104</span>
+                      <span class="badge-green-xs">Completed</span>
+                    </div>
+                    <div class="pts-room">Block D, Room 204 • Plumbing</div>
+                  </div>
+                  <div class="ps-feedback-panel">
+                    <div class="pfp-title">Feedback Rating</div>
+                    <div class="pfp-thumbs">
+                      <button type="button" class="thumb-btn active" data-thumb="up" aria-label="Thumbs Up">👍 Satisfied</button>
+                      <button type="button" class="thumb-btn" data-thumb="down" aria-label="Thumbs Down">👎 Needs Work</button>
+                    </div>
+                    <div class="pfp-stars" id="m4-stars" role="radiogroup" aria-label="Star Rating">
+                      <button type="button" class="star-btn active" data-star="1" aria-label="1 star">★</button>
+                      <button type="button" class="star-btn active" data-star="2" aria-label="2 stars">★</button>
+                      <button type="button" class="star-btn active" data-star="3" aria-label="3 stars">★</button>
+                      <button type="button" class="star-btn active" data-star="4" aria-label="4 stars">★</button>
+                      <button type="button" class="star-btn active" data-star="5" aria-label="5 stars">★</button>
+                    </div>
+                    <div class="pfp-score-label" id="m4-rating-label">5 / 5 Stars • Excellent!</div>
+                    <button type="button" class="ps-btn-green" id="m4-submit-rating">Submit Rating</button>
+                  </div>
+                </div>
+              </div>
+              <h3 class="phone-col-caption">Technician view &amp; Feedback star rating panel</h3>
+            </article>
+          </div>
+
+          <!-- Mode B: Interactive Hostel Campus & Block Maintenance Map -->
+          <div id="imap-campus-view" class="campus-map-panel" hidden>
+            <div class="campus-map-grid">
+              <div class="campus-blocks" id="campus-blocks-container">
+                <!-- Populated dynamically with Blocks A, B, C, D -->
+              </div>
+              <div class="campus-inspector" id="campus-block-inspector">
+                <!-- Selected block rooms & live tickets -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 2: STUDENT PORTAL ==================== -->
+    <section id="view-student" class="view-section" aria-label="Student Portal" hidden>
+      <div class="container portal-container">
+        <div class="portal-header">
+          <div>
+            <span class="role-badge role-student">Student Portal</span>
+            <h1>Welcome back, Suraj!</h1>
+            <p>Log maintenance issues, track technician arrival in real time, and rate completed resolutions.</p>
+          </div>
+          <div class="portal-header-actions">
+            <button type="button" class="btn btn-primary" id="student-open-form-btn">+ Submit New Complaint</button>
+          </div>
+        </div>
+
+        <!-- Student KPIs -->
+        <div class="portal-kpi-grid">
+          <div class="pkpi-card">
+            <span class="pkpi-label">Total Logged</span>
+            <strong class="pkpi-value" id="st-kpi-total">0</strong>
+          </div>
+          <div class="pkpi-card pkpi-orange">
+            <span class="pkpi-label">Pending Review</span>
+            <strong class="pkpi-value" id="st-kpi-pending">0</strong>
+          </div>
+          <div class="pkpi-card pkpi-blue">
+            <span class="pkpi-label">Work In Progress</span>
+            <strong class="pkpi-value" id="st-kpi-progress">0</strong>
+          </div>
+          <div class="pkpi-card pkpi-green">
+            <span class="pkpi-label">Resolved</span>
+            <strong class="pkpi-value" id="st-kpi-resolved">0</strong>
+          </div>
+        </div>
+
+        <div class="student-workspace-grid">
+          <!-- Submit Complaint Drawer / Card -->
+          <div class="card submit-card" id="student-submit-card">
+            <h2>Log New Complaint</h2>
+            <p class="card-sub">Step 1 of Student Workflow — Submit Category &amp; Location</p>
+            <form id="student-complaint-form" class="stack-form">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="st-category">Category</label>
+                  <select id="st-category" required>
+                    <option value="Plumbing">Plumbing</option>
+                    <option value="Electrical">Electrical</option>
+                    <option value="Carpentry">Carpentry</option>
+                    <option value="Wi-Fi / Network">Wi-Fi / Network</option>
+                    <option value="Housekeeping">Housekeeping</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="st-priority">Urgency / Priority</label>
+                  <select id="st-priority" required>
+                    <option value="High">High (Urgent)</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Low">Low</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="st-block">Hostel Block</label>
+                  <select id="st-block" required>
+                    <option value="Block A">Block A</option>
+                    <option value="Block B">Block B</option>
+                    <option value="Block C">Block C</option>
+                    <option value="Block D" selected>Block D</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="st-room">Room Number</label>
+                  <input id="st-room" type="text" placeholder="e.g., Room 204" value="Room 204" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="st-title">Issue Summary</label>
+                <input id="st-title" type="text" placeholder="e.g., Ceiling fan regulator sparking" required />
+              </div>
+              <div class="form-group">
+                <label for="st-desc">Detailed Description</label>
+                <textarea id="st-desc" rows="3" placeholder="Provide helpful details for the warden and technician..." required></textarea>
+              </div>
+              <div class="form-group">
+                <label for="st-photo-preset">Attach Evidence Photo (Simulated)</label>
+                <select id="st-photo-preset">
+                  <option value="pipe">Leaking Pipe / Water Leak Photo</option>
+                  <option value="fan">Electrical Switch / Fan Photo</option>
+                  <option value="door">Broken Hinge / Door Lock Photo</option>
+                  <option value="router">Wi-Fi Access Point Blinking Red</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Submit Complaint to Warden Inbox</button>
+            </form>
+          </div>
+
+          <!-- Student Complaints List & Live Timeline -->
+          <div class="card complaints-card">
+            <div class="card-head-flex">
+              <div>
+                <h2>My Complaints &amp; Real-Time Timeline</h2>
+                <p class="card-sub">Click any complaint to inspect live workflow timeline or submit star feedback.</p>
+              </div>
+              <div class="filter-pills" id="student-filter-pills">
+                <button type="button" class="fpill active" data-st-filter="All">All</button>
+                <button type="button" class="fpill" data-st-filter="Pending">Pending</button>
+                <button type="button" class="fpill" data-st-filter="In Progress">In Progress</button>
+                <button type="button" class="fpill" data-st-filter="Completed">Completed</button>
+              </div>
+            </div>
+            <div class="complaints-list" id="student-complaints-list">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: WARDEN PORTAL ==================== -->
+    <section id="view-warden" class="view-section" aria-label="Warden Portal" hidden>
+      <div class="container portal-container">
+        <div class="portal-header">
+          <div>
+            <span class="role-badge role-warden">Warden Portal</span>
+            <h1>Warden Desk — Review &amp; Dispatch</h1>
+            <p>Inspect student-submitted photos, verify priority levels, approve or reject tickets, and assign hostel technicians.</p>
+          </div>
+          <div class="portal-header-actions">
+            <button type="button" class="btn btn-outline-blue btn-sm" id="btn-reset-demo">Reset Demo Data</button>
+          </div>
+        </div>
+
+        <div class="portal-kpi-grid">
+          <div class="pkpi-card pkpi-orange">
+            <span class="pkpi-label">Pending Inbox</span>
+            <strong class="pkpi-value" id="wd-kpi-pending">0</strong>
+          </div>
+          <div class="pkpi-card pkpi-red">
+            <span class="pkpi-label">High Priority</span>
+            <strong class="pkpi-value" id="wd-kpi-high">0</strong>
+          </div>
+          <div class="pkpi-card pkpi-blue">
+            <span class="pkpi-label">Assigned / Active</span>
+            <strong class="pkpi-value" id="wd-kpi-assigned">0</strong>
+          </div>
+          <div class="pkpi-card pkpi-green">
+            <span class="pkpi-label">Resolved Total</span>
+            <strong class="pkpi-value" id="wd-kpi-resolved">0</strong>
+          </div>
+        </div>
+
+        <div class="warden-grid" id="warden-cards-grid">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: TECHNICIAN PORTAL ==================== -->
+    <section id="view-technician" class="view-section" aria-label="Technician Portal" hidden>
+      <div class="container portal-container">
+        <div class="portal-header">
+          <div>
+            <span class="role-badge role-technician">Technician Portal</span>
+            <h1>Technician Field Console</h1>
+            <p>Claim warden-assigned tasks, update progress status with ETA, upload completion proof, and sign off.</p>
+          </div>
+          <div class="portal-header-actions">
+            <label for="tech-selector" class="tech-select-label">Active Staff:</label>
+            <select id="tech-selector" class="tech-select">
+              <option value="Technician Suraj">Technician Suraj (Plumbing &amp; General)</option>
+              <option value="Ramesh K.">Ramesh K. (Electrical)</option>
+              <option value="Vikram S.">Vikram S. (Carpentry)</option>
+              <option value="Priya M.">Priya M. (IT &amp; Wi-Fi)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="portal-kpi-grid">
+          <div class="pkpi-card pkpi-blue">
+            <span class="pkpi-label">Assigned / Claimable</span>
+            <strong class="pkpi-value" id="tc-kpi-assigned">0</strong>
+          </div>
+          <div class="pkpi-card pkpi-orange">
+            <span class="pkpi-label">Work In Progress</span>
+            <strong class="pkpi-value" id="tc-kpi-progress">0</strong>
+          </div>
+          <div class="pkpi-card pkpi-green">
+            <span class="pkpi-label">Completed &amp; Signed Off</span>
+            <strong class="pkpi-value" id="tc-kpi-completed">0</strong>
+          </div>
+          <div class="pkpi-card">
+            <span class="pkpi-label">Avg Rating</span>
+            <strong class="pkpi-value" id="tc-kpi-rating">4.8 ★</strong>
+          </div>
+        </div>
+
+        <div class="technician-grid" id="technician-cards-grid">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: ANALYTICS INSIGHTS ==================== -->
+    <section id="view-analytics" class="view-section" aria-label="Analytics Insights" hidden>
+      <div class="container portal-container">
+        <div class="portal-header">
+          <div>
+            <span class="role-badge role-navy">Analytics Insights</span>
+            <h1>Campus Maintenance Intelligence</h1>
+            <p>Live operational metrics computed directly from active student, warden, and technician workflows.</p>
+          </div>
+        </div>
+
+        <div class="analytics-grid">
+          <div class="card chart-card">
+            <h3>Complaints by Category</h3>
+            <p class="card-sub">Live distribution across hostel maintenance trades</p>
+            <div id="chart-categories" class="svg-chart-wrap"></div>
+          </div>
+
+          <div class="card chart-card">
+            <h3>Resolution Status Breakdown</h3>
+            <p class="card-sub">Pipeline health from logged to verified completion</p>
+            <div id="chart-status" class="svg-chart-wrap"></div>
+          </div>
+
+          <div class="card chart-card">
+            <h3>Hostel Block Load &amp; SLA</h3>
+            <p class="card-sub">Complaints volume per residential block</p>
+            <div id="chart-blocks" class="svg-chart-wrap"></div>
+          </div>
+
+          <div class="card chart-card">
+            <h3>Technician Performance &amp; Satisfaction</h3>
+            <p class="card-sub">Average student star feedback and closed tickets</p>
+            <div id="chart-tech-table" class="tech-perf-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: OUR TEAM ==================== -->
+    <section id="view-team" class="view-section" aria-label="Our Team and CP7 Project" hidden>
+      <div class="container portal-container">
+        <div class="portal-header">
+          <div>
+            <span class="role-badge role-navy">Project Team</span>
+            <h1>Our Team &amp; Project Architecture</h1>
+            <p>Solving real hostel maintenance delays through human-centered engineering.</p>
+          </div>
+        </div>
+
+        <div class="team-grid">
+          <div class="card team-card">
+            <div class="team-avatar">JC</div>
+            <h3>Jaran Credit</h3>
+            <span class="team-role">Lead Contributor • Product &amp; UX Architecture</span>
+            <p>Designed the tri-portal workflow, high-contrast accessibility design tokens, real-time timeline UX, and mobile prototype map.</p>
+          </div>
+          <div class="card team-card">
+            <div class="team-avatar team-avatar-green">TS</div>
+            <h3>Technician Suraj</h3>
+            <span class="team-role">Field Operations Contributor &amp; Domain Specialist</span>
+            <p>Co-designed the technician claim-to-signoff workflow, photo verification flow, and student satisfaction feedback loop.</p>
+          </div>
+        </div>
+
+        <div class="card dt-process-card">
+          <h2>Design-Thinking Methodology (CP7)</h2>
+          <div class="dt-steps-grid">
+            <div class="dt-step"><span>01</span><h4>Empathize</h4><p>Shadowed hostel students, wardens, and maintenance technicians to uncover paper-register bottlenecks.</p></div>
+            <div class="dt-step"><span>02</span><h4>Define</h4><p>Identified zero visibility after filing complaints and unprioritized manual technician dispatch as core pain points.</p></div>
+            <div class="dt-step"><span>03</span><h4>Ideate</h4><p>Architected a unified 3-role digital pipeline with photo evidence, priority tagging, and live ETAs.</p></div>
+            <div class="dt-step"><span>04</span><h4>Prototype</h4><p>Built mobile-first Figma screens and interactive tablet/mobile mockups for every user persona.</p></div>
+            <div class="dt-step"><span>05</span><h4>Test</h4><p>Validated across 4 hostel blocks achieving 4.5-hour average resolution time and 94% student satisfaction.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Bottom Presentation & Technical Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <div class="footer-title">HostelCare — Smart Hostel Maintenance System</div>
+        <div class="footer-credits">Contributor by Jaran Credit &amp; Technician Suraj</div>
+      </div>
+      <div class="footer-right">
+        <span class="footer-stack-label">Technological Stack</span>
+        <div class="stack-logos" aria-label="Technology Stack Icons">
+          <!-- React / JS -->
+          <span class="stack-pill" title="React / JavaScript">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="2.2" fill="#61DAFB"/>
+              <ellipse cx="12" cy="12" rx="10" ry="4" stroke="#61DAFB" stroke-width="1.4"/>
+              <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)" stroke="#61DAFB" stroke-width="1.4"/>
+              <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)" stroke="#61DAFB" stroke-width="1.4"/>
+            </svg>
+            <span>React / JS</span>
+          </span>
+          <!-- Figma -->
+          <span class="stack-pill" title="Figma">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M8.5 3H12V9H8.5C6.8 9 5.5 7.7 5.5 6C5.5 4.3 6.8 3 8.5 3Z" fill="#F24E1E"/>
+              <path d="M12 3H15.5C17.2 3 18.5 4.3 18.5 6C18.5 7.7 17.2 9 15.5 9H12V3Z" fill="#FF7262"/>
+              <path d="M8.5 9H12V15H8.5C6.8 15 5.5 13.7 5.5 12C5.5 10.3 6.8 9 8.5 9Z" fill="#A259FF"/>
+              <circle cx="15.2" cy="12" r="3" fill="#1ABCFE"/>
+              <path d="M8.5 15H12V18C12 19.7 10.7 21 9 21C7.3 21 6 19.7 6 18C6 16.3 7.1 15 8.5 15Z" fill="#0ACF83"/>
+            </svg>
+            <span>Figma</span>
+          </span>
+          <!-- Firebase -->
+          <span class="stack-pill" title="Firebase">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5.5 18.5L8.2 4.2C8.4 3.5 9.3 3.4 9.7 4L12.5 9.2L15.6 6.2C16.1 5.7 16.9 6 17.1 6.7L19 18.5L12.3 21.5C12.1 21.6 11.9 21.6 11.7 21.5L5.5 18.5Z" fill="#FFA000"/>
+              <path d="M5.5 18.5L12.5 9.2L19 18.5L12.3 21.5C12.1 21.6 11.9 21.6 11.7 21.5L5.5 18.5Z" fill="#FFCA28"/>
+            </svg>
+            <span>Firebase</span>
+          </span>
+          <!-- Tailwind CSS -->
+          <span class="stack-pill" title="Tailwind CSS">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 6C8.8 6 6.8 7.6 6 10.8C7.2 9.2 8.6 8.6 10.2 9C11.1 9.2 11.8 9.9 12.5 10.6C13.7 11.8 15.1 13.2 18 13.2C21.2 13.2 23.2 11.6 24 8.4C22.8 10 21.4 10.6 19.8 10.2C18.9 10 18.2 9.3 17.5 8.6C16.3 7.4 14.9 6 12 6ZM6 13.2C2.8 13.2 0.8 14.8 0 18C1.2 16.4 2.6 15.8 4.2 16.2C5.1 16.4 5.8 17.1 6.5 17.8C7.7 19 9.1 20.4 12 20.4C15.2 20.4 17.2 18.8 18 15.6C16.8 17.2 15.4 17.8 13.8 17.4C12.9 17.2 12.2 16.5 11.5 15.8C10.3 14.6 8.9 13.2 6 13.2Z" fill="#38BDF8"/>
+            </svg>
+            <span>Tailwind</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Demo Video Walkthrough Modal -->
+  <div class="modal-backdrop" id="demo-video-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title" hidden>
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <span class="role-badge role-navy">Interactive Video Walkthrough</span>
+          <h2 id="demo-modal-title">HostelCare End-to-End Resolution Demo</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="demo-video-modal" aria-label="Close modal">✕</button>
+      </div>
+      <div class="demo-player">
+        <div class="demo-stage" id="demo-stage">
+          <!-- Animated scene rendered by JS -->
+        </div>
+        <div class="demo-controls">
+          <button type="button" class="btn btn-primary btn-sm" id="demo-play-toggle">⏸ Pause</button>
+          <div class="demo-timeline-bar" id="demo-progress-bar">
+            <div class="demo-progress-fill" id="demo-progress-fill"></div>
+          </div>
+          <div class="demo-scene-tabs" id="demo-scene-tabs">
+            <button type="button" class="ds-tab active" data-scene="0">1. Student Logs</button>
+            <button type="button" class="ds-tab" data-scene="1">2. Warden Assigns</button>
+            <button type="button" class="ds-tab" data-scene="2">3. Tech Resolves</button>
+            <button type="button" class="ds-tab" data-scene="3">4. Star Feedback</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen Inspector Modal (from "Click to View Screen") -->
+  <div class="modal-backdrop" id="screen-inspector-modal" role="dialog" aria-modal="true" aria-labelledby="inspector-modal-title" hidden>
+    <div class="modal-dialog modal-md">
+      <div class="modal-header">
+        <div>
+          <span class="role-badge role-student" id="inspector-badge">Mobile Screen Prototype</span>
+          <h2 id="inspector-modal-title">Screen Inspector</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="screen-inspector-modal" aria-label="Close modal">✕</button>
+      </div>
+      <div class="inspector-body" id="inspector-body">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
